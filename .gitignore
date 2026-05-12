@@ -1,0 +1,9 @@
+Emulation/
+LC_measure/
+sbi/
+simulator/
+sbi2/results/
+sbi2/tmp/
+sbi2/__pycache__/
+sbi2/.ipynb_checkpoints/
+sbi2/saved_samples/

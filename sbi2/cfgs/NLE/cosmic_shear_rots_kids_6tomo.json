@@ -1,0 +1,41 @@
+{
+  "GENERAL": {
+    "wHOD": false,
+    "cache_dir": "./tmp/",
+    "infer_type": "NLE",
+    "sample_type": "all",
+
+    "probe_type": "multi",
+
+    "stats_name_list": [
+      "cosmic_shear_rots_kids_tomo3_3",
+      "cosmic_shear_rots_kids_tomo3_4",
+      "cosmic_shear_rots_kids_tomo3_5",
+      "cosmic_shear_rots_kids_tomo4_4",
+      "cosmic_shear_rots_kids_tomo4_5",
+      "cosmic_shear_rots_kids_tomo5_5"
+    ],
+
+    "scale_cut_low":  "None",
+    "scale_cut_high": "None",
+
+    "ofilebase": "cosmic_shear_6rots_kids_6tomo_round5"
+
+  },
+
+  "TRAIN_ARGS": {
+    "model": "zuko_maf",
+    "hidden_features": 256,
+    "num_transforms": 9,
+    "batch_size": 1024,
+    "lr": 1e-4,
+    "stop_after_epoch": 20
+  },
+
+  "INFER_ARGS": {
+    "SINGLE_TEST": true,
+    "test_idx": 834,
+    "PRED_VS_TRUTH": false,
+    "TARP": false
+  }
+}

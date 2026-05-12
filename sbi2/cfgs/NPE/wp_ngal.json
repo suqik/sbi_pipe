@@ -1,0 +1,37 @@
+{
+  "GENERAL": {
+    "wHOD": true,
+    "cache_dir": "./tmp/",
+    "infer_type": "NPE",
+    "sample_type": "narrow",
+
+    "probe_type": "multi",
+
+    "stats_name_list": [
+      "wp_cmass_z0.45_0.6",
+      "ngal_cmass_z0.45_0.6"
+    ],
+
+    "scale_cut_low":  "None",
+    "scale_cut_high": "None",
+
+    "ofilebase": "wp_ngal_cmass_z0.45_0.6"
+
+  },
+
+  "TRAIN_ARGS": {
+    "model": "zuko_maf",
+    "hidden_features": 128,
+    "num_transforms": 6,
+    "batch_size": 1024,
+    "lr": 5e-5,
+    "stop_after_epoch": 50
+  },
+
+  "INFER_ARGS": {
+    "SINGLE_TEST": true,
+    "test_idx": 1,
+    "PRED_VS_TRUTH": true,
+    "TARP": false
+  }
+}

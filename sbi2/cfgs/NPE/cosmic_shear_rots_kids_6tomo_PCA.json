@@ -1,0 +1,34 @@
+{
+  "GENERAL": {
+    "wHOD": false,
+    "cache_dir": "./tmp/.old2_2390cosmos/",
+    "infer_type": "NPE",
+    "sample_type": "narrow",
+
+    "probe_type": "single",
+
+    "stats_name": "cosmic_shear_pure_PCA_6tomo_10comp",
+
+    "scale_cut_low":  "None",
+    "scale_cut_high": "None",
+
+    "ofilebase": "cosmic_shear_pure_PCA_6tomo_10comp"
+
+  },
+
+  "TRAIN_ARGS": {
+    "model": "zuko_maf",
+    "hidden_features": 256,
+    "num_transforms": 9,
+    "batch_size": 4096,
+    "lr": 5e-5,
+    "stop_after_epoch": 20
+  },
+
+  "INFER_ARGS": {
+    "SINGLE_TEST": true,
+    "test_idx": 1,
+    "PRED_VS_TRUTH": true,
+    "TARP": false
+  }
+}

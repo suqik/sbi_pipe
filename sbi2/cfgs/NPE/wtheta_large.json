@@ -1,0 +1,34 @@
+{
+  "GENERAL": {
+    "wHOD": true,
+    "cache_dir": "./tmp/",
+    "infer_type": "NPE",
+    "sample_type": "narrow",
+
+    "probe_type": "single",
+
+    "stats_name": "wtheta_cmass_Nsat1000_z0.4_0.5",
+
+    "scale_cut_low":  6,
+    "scale_cut_high": "None",
+
+    "ofilebase": "wtheta_cmass_Nsat1000_z0.4_0.5_large"
+
+  },
+
+  "TRAIN_ARGS": {
+    "model": "zuko_maf",
+    "hidden_features": 128,
+    "num_transforms": 6,
+    "batch_size": 1024,
+    "lr": 2.5e-5,
+    "stop_after_epoch": 20
+  },
+
+  "INFER_ARGS": {
+    "SINGLE_TEST": true,
+    "test_idx": 1,
+    
+    "PRED_VS_TRUTH": true
+  }
+}
