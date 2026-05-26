@@ -132,6 +132,15 @@ def load_single_data(fname, stats_name):
     elif stats_name == "wp":
         x, ori_data = load_data(fname, ftype='txt', xcol=0, dcol=3)
         data = ori_data*x
+    elif stats_name == "monopole":
+        ori_data, x = load_data(fname, ftype='txt', xcol=0, dcol=3)
+        data = x**2 * ori_data
+    elif stats_name == "quadpole":
+        ori_data, x = load_data(fname, ftype='txt', xcol=0, dcol=4)
+        data = x**2 * ori_data
+    elif stats_name == "hexpole":
+        ori_data, x = load_data(fname, ftype='txt', xcol=0, dcol=5)
+        data = x**2 * ori_data
     elif stats_name == "ngal":
         data = load_data(fname, ftype='txt', dcol=0)
     elif stats_name == "wtheta":

@@ -91,7 +91,7 @@ def run_pred_vs_truths(posterior, val_x, val_theta, **kwargs):
     return pred_vs_truth, fig
 
 if __name__ == "__main__":
-    os.environ['CUDA_VISIBLE_DEVICES'] = '0'
+    os.environ['CUDA_VISIBLE_DEVICES'] = '1'
     device = "cuda:0" if torch.cuda.is_available() else "cpu"
     print(device)
 
@@ -150,10 +150,17 @@ if __name__ == "__main__":
     ### ========= multi statis ==========
     if probe_type == "multi":
         stats_name_list = config_params['GENERAL']['stats_name_list']
+
+        scale_cut_low_list  = config_params['GENERAL']['scale_cut_low_list']
+        scale_cut_high_list = config_params['GENERAL']['scale_cut_high_list']
         
         for idx, istats in enumerate(stats_name_list):
             ifilebase = f"{istats}_{sample_type}"
             itrain_x, train_theta, ival_x, val_theta = load_data_from_cache(cache_dir, ifilebase, device=device)
+            
+            itrain_x = apply_scale_cut(itrain_x, scale_cut_low_list[idx], scale_cut_high_list[idx])
+            ival_x   = apply_scale_cut(ival_x, scale_cut_low_list[idx], scale_cut_high_list[idx])
+
             if itrain_x.dim() == 1:
                 itrain_x = torch.unsqueeze(itrain_x, 1)
             if ival_x.dim() == 1:

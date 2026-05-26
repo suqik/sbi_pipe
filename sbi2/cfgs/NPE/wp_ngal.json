@@ -23,7 +23,7 @@
     "model": "zuko_maf",
     "hidden_features": 128,
     "num_transforms": 6,
-    "batch_size": 1024,
+    "batch_size": 512,
     "lr": 5e-5,
     "stop_after_epoch": 50
   },
@@ -31,7 +31,7 @@
   "INFER_ARGS": {
     "SINGLE_TEST": true,
     "test_idx": 1,
-    "PRED_VS_TRUTH": true,
+    "PRED_VS_TRUTH": false,
     "TARP": false
   }
 }

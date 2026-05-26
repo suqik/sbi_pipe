@@ -158,8 +158,8 @@ param_dir = "/home/suchen/Program/SBI_Void/simulator/CosmoGrid/"
 wide_narrow_split_cosmo_label = 8963
 
 # cosmo_params, cosmo_labels, hod_params = load_cosmo_hod(os.path.join(param_dir, "hod_5params_dict_high_ngal_wcosmo2_ws8.json"))
-cosmo_params, cosmo_labels, hod_params = load_cosmo_hod(os.path.join(param_dir, "hod_5params_dict_Nsat1000.json"))
-# cosmo_params, cosmo_labels, hod_params = load_cosmo_hod(os.path.join(param_dir, "hod_5params_dict_free_ngal_cmass.json"))
+# cosmo_params, cosmo_labels, hod_params = load_cosmo_hod(os.path.join(param_dir, "hod_5params_dict_Nsat1000.json"))
+cosmo_params, cosmo_labels, hod_params = load_cosmo_hod(os.path.join(param_dir, "hod_5params_dict_free_ngal_cmass.json"))
 
 ### separate total sample to wide range and narrow range
 wide_slt = cosmo_labels < wide_narrow_split_cosmo_label
@@ -174,15 +174,15 @@ cosmo_labels_narrow = np.array(cosmo_labels[narrow_slt])
 hod_params_narrow = hod_params[narrow_slt]
 nSim_narrow = len(cosmo_params_narrow)
 
-fig = plt.figure(figsize=(5,5))
-plt.scatter(cosmo_params_narrow[:,0], cosmo_params_narrow[:,3], s=1)
-x_show = np.linspace(0.15, 0.45, 100)
-plt.plot(x_show, -2.5*x_show + 1.27, c='k', lw=1)
-plt.plot(x_show, -2.5*x_show + 1.80, c='k', lw=1)
-plt.grid()
-plt.xlim(0.15, 0.45)
-plt.ylim(0.5, 1.3)
-plt.savefig("show_om_s8_prior.png", dpi=400)
+# fig = plt.figure(figsize=(5,5))
+# plt.scatter(cosmo_params_narrow[:,0], cosmo_params_narrow[:,3], s=1)
+# x_show = np.linspace(0.15, 0.45, 100)
+# plt.plot(x_show, -2.5*x_show + 1.27, c='k', lw=1)
+# plt.plot(x_show, -2.5*x_show + 1.80, c='k', lw=1)
+# plt.grid()
+# plt.xlim(0.15, 0.45)
+# plt.ylim(0.5, 1.3)
+# plt.savefig("show_om_s8_prior.png", dpi=400)
 # ### ========================    Separate training-validation sets   ============================
 val_ratio = 0.1
 sample_type = "narrow"
@@ -205,7 +205,7 @@ elif sample_type == "all":
     curr_cosmo_labels = cosmo_labels
     curr_hod_params = hod_params
 
-cache_dir = f"tmp/.old2_2390cosmos/{sample_type}/"
+cache_dir = f"tmp/{sample_type}/"
 
 if not os.path.isdir(cache_dir):
     os.makedirs(cache_dir)
@@ -241,9 +241,9 @@ else:
 
 ### ========================    Load summary statistics   ============================
 ### input specifications
-STATS_WITH_HOD = ["wtheta", "wp", "gammat", "ngal"]
-stats_name = "cosmic_shear_rots_pure"  ## can be `vlens`, `wtheta`, `gammat`, `cosmic_shear`, 'ngal'
-database = "kids_tomo5_5"
+STATS_WITH_HOD = ["wtheta", "wp", "gammat", "ngal", "monopole", "quadpole", "hexpole"]
+stats_name = "hexpole"  ## can be `vlens`, `wtheta`, `gammat`, `cosmic_shear`, 'ngal'
+database = "cmass_z0.45_0.6"
 data_dir = f"/home/suchen/Program/SBI_Void/simulator/CosmoGrid/{stats_name}/{database}/"
 if stats_name == "cosmic_shear":
     fname_fmt = "cosmo_{:06d}_"+f"{stats_name}.npz"
@@ -251,6 +251,9 @@ elif stats_name == "cosmic_shear_rots" or stats_name == "cosmic_shear_rots_pure"
     fname_fmt = "cosmo_{:06d}_cosmic_shear_rot{:d}.npz"
 elif stats_name == "wp":
     fname_fmt = "cosmo_{:06d}_hod{:d}_"+f"{stats_name}.dat"
+elif stats_name == "monopole" or stats_name == "quadpole" or stats_name == "hexpole":
+    data_dir = f"/home/suchen/Program/SBI_Void/simulator/CosmoGrid/mpoles/{database}/"
+    fname_fmt = "cosmo_{:06d}_hod{:d}_"+f"mpoles.dat"
 elif stats_name == "ngal":
     fname_fmt = "cosmo_{:06d}_hod{:d}_"+f"{stats_name}.txt"
 else:

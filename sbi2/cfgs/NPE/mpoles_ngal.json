@@ -1,0 +1,39 @@
+{
+  "GENERAL": {
+    "wHOD": true,
+    "cache_dir": "./tmp/",
+    "infer_type": "NPE",
+    "sample_type": "narrow",
+
+    "probe_type": "multi",
+
+    "stats_name_list": [
+      "monopole_cmass_z0.45_0.6",
+      "quadpole_cmass_z0.45_0.6",
+      "hexpole_cmass_z0.45_0.6",
+      "ngal_cmass_z0.45_0.6"
+    ],
+
+    "scale_cut_low_list":  [10, 10, 10, "None"],
+    "scale_cut_high_list": ["None", "None", "None", "None"],
+
+    "ofilebase": "mpoles_ngal_cmass_z0.45_0.6_large"
+
+  },
+
+  "TRAIN_ARGS": {
+    "model": "zuko_maf",
+    "hidden_features": 128,
+    "num_transforms": 9,
+    "batch_size": 1024,
+    "lr": 5e-5,
+    "stop_after_epoch": 50
+  },
+
+  "INFER_ARGS": {
+    "SINGLE_TEST": false,
+    "test_idx": 1,
+    "PRED_VS_TRUTH": true,
+    "TARP": true
+  }
+}
